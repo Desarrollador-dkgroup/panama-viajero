@@ -22,7 +22,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         key={pathname}
         id="contenido"
-        className={`min-h-dvh lg:min-h-[calc(100dvh-68px)] max-md:animate-page-enter
+        className={`min-h-dvh lg:min-h-[calc(100dvh-68px)] animate-section-fade
           motion-reduce:animate-none
           ${withTabs ? "pb-[calc(var(--tab-bar-height)_+_env(safe-area-inset-bottom))] lg:pb-0" : ""}`}
       >

@@ -45,17 +45,17 @@
   --font-sans: var(--font-system);
 }
 
-/* Entrada de cada pantalla en celular: desliza desde la derecha (clase animate-page-enter). */
+/* Cambio de sección: el contenido nuevo aparece con un fundido (clase animate-section-fade). */
 @theme {
-  --animate-page-enter: page-enter-from-right 260ms ease-out;
+  --animate-section-fade: section-fade 300ms ease-out;
 
-  @keyframes page-enter-from-right {
+  @keyframes section-fade {
     from {
-      transform: translateX(100%);
+      opacity: 0;
     }
 
     to {
-      transform: translateX(0);
+      opacity: 1;
     }
   }
 }

@@ -1,9 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { isActive, TABS } from "./app-nav";
+import { indicatorStyle, useSlidingIndicator } from "./use-sliding-indicator";
 
-// Barra superior de escritorio (desde 1024 px): logo y pestañas en horizontal.
+// Barra superior de escritorio (desde 1024 px): logo y pestañas; la pastilla se desliza al activo.
 export function AppTopBar({ pathname }: { pathname: string }) {
+  const navRef = useRef<HTMLElement>(null);
+  const activeIndex = TABS.findIndex((tab) => isActive(tab, pathname));
+  const box = useSlidingIndicator(navRef, activeIndex);
+
   return (
     <header
       className="sticky top-0 z-40 hidden border-b-[0.5px] border-[var(--line)]
@@ -24,7 +30,13 @@ export function AppTopBar({ pathname }: { pathname: string }) {
             priority
           />
         </Link>
-        <nav className="flex gap-1.5" aria-label="Principal">
+        <nav ref={navRef} className="relative flex gap-1.5" aria-label="Principal">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute rounded-full bg-[var(--pill)]
+              transition-[left,top,width,height,opacity] duration-300 ease-out"
+            style={indicatorStyle(box, activeIndex >= 0)}
+          />
           {TABS.map((tab) => {
             const active = isActive(tab, pathname);
             const Icon = active ? tab.activeIcon : tab.icon;
@@ -32,9 +44,9 @@ export function AppTopBar({ pathname }: { pathname: string }) {
               <Link
                 key={tab.href}
                 href={tab.href}
-                className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-sm
-                  font-semibold transition-colors duration-200 hover:bg-[var(--pill)]
-                  ${active ? "bg-[var(--pill)] text-[var(--indigo)]" : "text-[var(--coral)]"}`}
+                className={`relative z-10 flex items-center gap-2 rounded-full px-4 py-2.5
+                  text-sm font-semibold transition-colors duration-300
+                  ${active ? "text-[var(--indigo)]" : "text-[var(--coral)]"}`}
                 aria-current={active ? "page" : undefined}
               >
                 <Icon size={20} aria-hidden />
