@@ -17,7 +17,7 @@ export function HomeHeader() {
   return (
     <section className={styles.header}>
       <Image
-        src="/app/home/header-beach.jpg"
+        src="/app/home/fondo.jpg"
         alt=""
         fill
         priority
