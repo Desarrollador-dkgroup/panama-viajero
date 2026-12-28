@@ -19,5 +19,12 @@
   "vars": {
     "NEXT_PUBLIC_SUPABASE_URL": "https://qqhcsacdffdxcbkzgulk.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_wYVKGoDrTCBnG06wNSPOgg_4CPVPiES"
+  },
+  // Previews de ramas que no son main (Workers Builds ejecuta `wrangler preview`).
+  "previews": {
+    "vars": {
+      "NEXT_PUBLIC_SUPABASE_URL": "https://qqhcsacdffdxcbkzgulk.supabase.co",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_wYVKGoDrTCBnG06wNSPOgg_4CPVPiES"
+    }
   }
 }
