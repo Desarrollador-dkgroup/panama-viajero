@@ -45,6 +45,21 @@
   --font-sans: var(--font-system);
 }
 
+/* Entrada de cada pantalla en celular: desliza desde la derecha (clase animate-page-enter). */
+@theme {
+  --animate-page-enter: page-enter-from-right 260ms ease-out;
+
+  @keyframes page-enter-from-right {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
 * {
   box-sizing: border-box;
 }
