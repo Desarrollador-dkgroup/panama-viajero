@@ -18,6 +18,7 @@ import {
   IoWaterOutline,
 } from "react-icons/io5";
 import { BackButton } from "@/components/app/back-button";
+import { SearchMap } from "@/components/app/map/search-map";
 import { CoverPhoto, PhotoPlaceholder } from "@/components/app/ui";
 import { addRecentSearch, clearRecentSearches, useRecentSearches } from "@/lib/recent-searches";
 import {
@@ -60,6 +61,13 @@ export function SearchScreen({ catalog, initialQuery = "" }: {
     [suggestions, catalog.categories],
   );
   const trimmed = query.trim();
+  // Al escribir, el mapa muestra solo los servicios que coinciden con la búsqueda.
+  const mapServices = useMemo(
+    () => trimmed
+      ? suggestions.flatMap((entry) => entry.kind === "service" ? [entry.item] : [])
+      : catalog.services,
+    [trimmed, suggestions, catalog.services],
+  );
 
   return (
     <div className={styles.screen}>
@@ -91,6 +99,8 @@ export function SearchScreen({ catalog, initialQuery = "" }: {
           )}
         </label>
       </div>
+
+      <SearchMap categories={catalog.categories} services={mapServices} />
 
       {trimmed ? (
         <div className={styles.list}>

@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { IoFilter, IoListOutline, IoMapOutline, IoSwapVertical } from "react-icons/io5";
 import { BackButton } from "@/components/app/back-button";
 import { PlacesMap } from "@/components/app/map/places-map";
-import { formatPrice } from "@/lib/money";
+import { servicePlace } from "@/components/app/map/service-place";
 import { Chip, RadioRow, Sheet, sheetStyles } from "@/components/app/sheet";
 import type {
   CatalogCategory,
@@ -58,13 +58,9 @@ export function CategoryScreen(props: Props) {
     [props.services, applied, sort],
   );
 
-  const places = useMemo(() => visibleItems.map((item) => ({
-    id: item.id,
-    name: item.name,
-    detail: item.price > 0 ? `Desde ${formatPrice(item.price)}` : "",
-    href: `/servicios/${item.slug}${props.query}`,
-    location: item.location,
-  })), [visibleItems, props.query]);
+  const places = useMemo(
+    () => visibleItems.map((item) => servicePlace(item, props.query)),
+    [visibleItems, props.query]);
 
   if (!category) {
     return (
