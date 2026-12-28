@@ -4,8 +4,9 @@ import { formatPrice } from "@/lib/money";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { IoCalendarOutline, IoCheckmark } from "react-icons/io5";
+import { IoCheckmark } from "react-icons/io5";
 import { BackButton } from "@/components/app/back-button";
+import { DateField } from "./date-field";
 import { useAuthSession } from "@/lib/auth-session";
 import {
   createRequestReservation,
@@ -98,12 +99,8 @@ export function RequestScreen({ serviceId, serviceName, serviceSlug, price, conf
           <div className={styles.content}>
             <div className={styles.block}>
               <h2 className={styles.blockTitle}>{config.dateLabel}</h2>
-              <label className={styles.dateField}>
-                <IoCalendarOutline size={20} color="var(--indigo)" aria-hidden />
-                <input type="date" className={styles.dateInput} min={today} value={date}
-                  onChange={(event) => setDate(event.target.value)}
-                  aria-label={`Elegir ${config.dateLabel.toLowerCase()}`} />
-              </label>
+              <DateField label={`Elegir ${config.dateLabel.toLowerCase()}`} value={date}
+                min={today} onChange={setDate} />
             </div>
 
             {slots && (

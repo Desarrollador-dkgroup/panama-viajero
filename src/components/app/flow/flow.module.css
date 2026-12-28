@@ -73,26 +73,6 @@
   line-height: 18px;
 }
 
-.dateField {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--pill);
-}
-
-.dateInput {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  color: var(--text-strong);
-  font-size: 15px;
-  font-weight: 700;
-}
-
 .slots {
   display: flex;
   flex-wrap: wrap;

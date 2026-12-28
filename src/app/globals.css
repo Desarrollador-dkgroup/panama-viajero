@@ -82,18 +82,21 @@ h1, h2, h3, h4, p {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+/* Van en la capa base para que las clases de Tailwind (color, tamaño) puedan ganarles. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-button, input, select, textarea {
-  font: inherit;
-  color: inherit;
-}
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
 
-button {
-  cursor: pointer;
+  button {
+    cursor: pointer;
+  }
 }
 
 /* Desplazamiento horizontal de los carruseles, sin barra visible como en la app. */

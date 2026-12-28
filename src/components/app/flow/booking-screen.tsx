@@ -4,8 +4,9 @@ import { formatPrice } from "@/lib/money";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { IoCalendarOutline, IoCardOutline, IoCheckmark, IoChevronBack, IoStar } from "react-icons/io5";
+import { IoCardOutline, IoCheckmark, IoChevronBack, IoStar } from "react-icons/io5";
 import { useAuthSession } from "@/lib/auth-session";
+import { DateField } from "./date-field";
 import {
   BookingError,
   createPaymentAttempt,
@@ -153,20 +154,13 @@ export function BookingScreen({ serviceId, serviceName, serviceSlug, place, rati
             </div>
             <div className={styles.block}>
               <h2 className={styles.blockTitle}>Entrada</h2>
-              <label className={styles.dateField}>
-                <IoCalendarOutline size={20} color="var(--indigo)" aria-hidden />
-                <input type="date" className={styles.dateInput} min={today} value={checkIn}
-                  aria-label="Fecha de entrada" onChange={(event) => setCheckIn(event.target.value)} />
-              </label>
+              <DateField label="Fecha de entrada" value={checkIn} min={today}
+                onChange={setCheckIn} />
             </div>
             <div className={styles.block}>
               <h2 className={styles.blockTitle}>Salida</h2>
-              <label className={styles.dateField}>
-                <IoCalendarOutline size={20} color="var(--indigo)" aria-hidden />
-                <input type="date" className={styles.dateInput} min={checkIn || today}
-                  value={checkOut} aria-label="Fecha de salida"
-                  onChange={(event) => setCheckOut(event.target.value)} />
-              </label>
+              <DateField label="Fecha de salida" value={checkOut} min={checkIn || today}
+                onChange={setCheckOut} />
               {checkIn && checkOut && !datesValid && (
                 <p className={styles.errorText}>
                   La fecha de salida debe ser posterior a la de entrada.
