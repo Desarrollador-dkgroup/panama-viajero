@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { IoFilter, IoListOutline, IoMapOutline, IoSwapVertical } from "react-icons/io5";
 import { BackButton } from "@/components/app/back-button";
+import { PlacesMap } from "@/components/app/map/places-map";
+import { formatPrice } from "@/lib/money";
 import { Chip, RadioRow, Sheet, sheetStyles } from "@/components/app/sheet";
 import type {
   CatalogCategory,
@@ -56,6 +58,14 @@ export function CategoryScreen(props: Props) {
     [props.services, applied, sort],
   );
 
+  const places = useMemo(() => visibleItems.map((item) => ({
+    id: item.id,
+    name: item.name,
+    detail: item.price > 0 ? `Desde ${formatPrice(item.price)}` : "",
+    href: `/servicios/${item.slug}${props.query}`,
+    location: item.location,
+  })), [visibleItems, props.query]);
+
   if (!category) {
     return (
       <div className={styles.screen}>
@@ -74,11 +84,6 @@ export function CategoryScreen(props: Props) {
     );
   }
 
-  const destination = props.destinations.find((item) => item.provinceId === applied.region);
-  const mapUrl = destination?.mapsEmbedUrl ??
-    `https://maps.google.com/maps?q=${encodeURIComponent(
-      applied.region === ALL ? "Panamá" : `${applied.region}, Panamá`)}&output=embed`;
-  const isLodging = applied.categoryId === "hospedaje";
   const noun = visibleItems.length === 1 ? category.resultsNounSingular : category.resultsNoun;
 
   return (
@@ -92,21 +97,17 @@ export function CategoryScreen(props: Props) {
               {applied.region === ALL ? "Todo Panamá" : applied.region}
             </span>
           </div>
-          {isLodging ? (
-            <button
-              type="button"
-              className={styles.mapButton}
-              onClick={() => setMapVisible((current) => !current)}
-              aria-label={mapVisible ? "Ver lista" : "Ver mapa"}
-            >
-              {mapVisible
-                ? <IoListOutline size={16} color="var(--indigo)" aria-hidden />
-                : <IoMapOutline size={16} color="var(--indigo)" aria-hidden />}
-              {mapVisible ? "Lista" : "Mapa"}
-            </button>
-          ) : (
-            <span className={styles.spacer} />
-          )}
+          <button
+            type="button"
+            className={styles.mapButton}
+            onClick={() => setMapVisible((current) => !current)}
+            aria-label={mapVisible ? "Ver lista" : "Ver mapa"}
+          >
+            {mapVisible
+              ? <IoListOutline size={16} color="var(--indigo)" aria-hidden />
+              : <IoMapOutline size={16} color="var(--indigo)" aria-hidden />}
+            {mapVisible ? "Lista" : "Mapa"}
+          </button>
         </div>
         <div className={styles.filterSortRow}>
           <button type="button" className={styles.pill} onClick={() => setPanel("filter")}>
@@ -125,13 +126,7 @@ export function CategoryScreen(props: Props) {
 
       <div className={`${styles.content} ${mapVisible ? styles.withMap : ""}`}>
         {mapVisible && (
-          <iframe
-            title={`Mapa de ${applied.region === ALL ? "Panamá" : applied.region}`}
-            src={mapUrl}
-            className={styles.map}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <PlacesMap places={places} className={styles.map} />
         )}
         <div className={styles.list}>
           {visibleItems.length === 0 && (

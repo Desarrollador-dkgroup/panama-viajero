@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { toLocation, type Location } from "@/components/app/map/place";
 import { catalogPhotoUrl, publicMediaUrl } from "@/lib/storage";
 import { getSupabaseServerClient } from "@/lib/supabase";
 import { getActiveServicePromotions } from "@/lib/service-promotions";
@@ -37,6 +38,7 @@ export type CatalogItem = {
   hospedajeTypeLabel: string | null;
   mealPlanId: string | null;
   amenityIds: string[];
+  location: Location | null;
 };
 
 export type CatalogSite = {
@@ -73,6 +75,8 @@ type ServiceRow = {
   search_description: string | null;
   description: string | null;
   is_recommended: boolean;
+  latitude: number | null;
+  longitude: number | null;
   base_price_cents: number | null;
   cached_price_from_cents: number | null;
   rating_avg: number | string | null;
@@ -91,7 +95,7 @@ type ServiceRow = {
 const SERVICE_SELECT = `
   id, slug, category_id, name, search_description, description, is_recommended,
   base_price_cents, cached_price_from_cents, rating_avg, rating_count,
-  destination_province_id, tourist_site_id, hospedaje_type_id, meal_plan_id,
+  destination_province_id, tourist_site_id, hospedaje_type_id, meal_plan_id, latitude, longitude,
   hospedaje_types(label),
   tourist_sites!services_tourist_site_id_fkey(slug, name, province_id),
   service_photos(storage_path, is_cover, position),
@@ -136,6 +140,7 @@ function adaptService(row: ServiceRow): CatalogItem {
     hospedajeTypeLabel: row.hospedaje_types?.label ?? null,
     mealPlanId: row.meal_plan_id,
     amenityIds: (row.service_amenities ?? []).map((amenity) => amenity.amenity_id),
+    location: toLocation(row.latitude, row.longitude),
   };
 }
 

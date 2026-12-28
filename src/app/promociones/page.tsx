@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PromotionsMap } from "@/components/app/map/promotions-map";
 import { PromoCard } from "@/components/app/promotions/promo-card";
 import { PromotionsHeader } from "@/components/app/promotions/promotions-header";
 import styles from "@/components/app/promotions/promotions.module.css";
@@ -26,6 +27,15 @@ export default async function PromotionsPage({ searchParams }: {
     promo.siteIds.forEach((id, index) => siteOptions.set(id, promo.siteNames[index]));
   }
 
+  // Un marcador por local, aunque tenga varias promociones.
+  const places = [...new Map(visible.map((promo) => [promo.serviceId, {
+    id: promo.serviceId,
+    name: promo.serviceName,
+    detail: `-${promo.discountPct}% · ${promo.title}`,
+    href: `/servicios/${promo.serviceSlug}`,
+    location: promo.location,
+  }])).values()];
+
   return (
     <div className={styles.root}>
       <PromotionsHeader title="Promociones" subtitle="Encuentra tu próxima escapada" />
@@ -38,6 +48,7 @@ export default async function PromotionsPage({ searchParams }: {
             ))}
           </nav>
         )}
+        {places.length > 0 && <PromotionsMap places={places} />}
         {visible.length === 0 && (
           <p className={styles.empty}>No hay promociones vigentes para este filtro.</p>
         )}

@@ -1,3 +1,4 @@
+import { toLocation, type Location } from "@/components/app/map/place";
 import { formatPromotionSchedule } from "@/lib/promotion-schedule";
 import { publicMediaUrl } from "@/lib/storage";
 import { getSupabaseServerClient } from "@/lib/supabase";
@@ -17,6 +18,7 @@ export type ServicePromotion = {
   provinceId: string | null;
   siteIds: string[];
   siteNames: string[];
+  location: Location | null;
   roomId: string | null;
   roomName: string | null;
   regularCents: number | null;
@@ -66,6 +68,8 @@ type PromotionRow = {
     category_id: string;
     destination_province_id: string | null;
     base_price_cents: number | null;
+    latitude: number | null;
+    longitude: number | null;
     service_tourist_sites: Array<{
       tourist_sites: { id: string; name: string; province_id: string | null } | null;
     }>;
@@ -102,6 +106,7 @@ export async function getServicePromotionAgenda(
     .select(`id, title, description, discount_pct, schedule_mode, starts_on, ends_on, weekdays,
       room_type_id,
       services!inner(id, name, slug, category_id, destination_province_id, base_price_cents,
+        latitude, longitude,
         service_tourist_sites(tourist_sites(id, name, province_id)),
         service_photos(storage_path, is_cover, position)),
       room_types(id, name, price_cents)`)
@@ -138,6 +143,7 @@ export async function getServicePromotionAgenda(
       provinceId: service.destination_province_id ?? sites[0]?.province_id ?? null,
       siteIds: sites.map((site) => site.id),
       siteNames: sites.map((site) => site.name),
+      location: toLocation(service.latitude, service.longitude),
       roomId: room?.id ?? null,
       roomName: room?.name ?? null,
       regularCents: regularCents ?? null,
